@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rajiv Padhi — Test Lead &amp; SME</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --white:     #ffffff;
+  --off:       #f9f9f8;
+  --rule:      #e8e8e6;
+  --slate:     #1d3461;
+  --slate-lt:  #2a4a87;
+  --ink:       #1a1a1e;
+  --ink-2:     #565659;
+  --ink-3:     #a8a8ac;
+  --gold:      #b07d3a;
+  --gold-lt:   #d4a55e;
+  --green:     #1b4d3e;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--white);
+  color: var(--ink);
+  font-family: 'Inter', sans-serif;
+  font-weight: 300;
+  font-size: 15px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── NAV ────────────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.1rem 4rem;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--rule);
+}
+.nav-brand {
+  display: flex; align-items: center; gap: 0.75rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 0.95rem; font-weight: 500;
+  letter-spacing: 0.04em; color: var(--slate);
+}
+.nav-brand::before {
+  content: '';
+  display: block; width: 6px; height: 6px;
+  background: var(--gold); border-radius: 50%;
+}
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  font-size: 0.7rem; font-weight: 400;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--ink-2); text-decoration: none; transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--slate); }
+
+/* ─── HERO ───────────────────────────────────────── */
+.hero {
+  min-height: 100vh;
+  padding: 11rem 4rem 5.5rem;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  position: relative; overflow: hidden;
+  border-bottom: 1px solid var(--rule);
+}
+.hero-bg-num {
+  position: absolute; right: -0.05em; bottom: -0.15em;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(18rem, 30vw, 28rem); font-weight: 700;
+  color: #f2f2f0; line-height: 1;
+  pointer-events: none; user-select: none; z-index: 0;
+  letter-spacing: -0.04em;
+}
+.hero-inner { position: relative; z-index: 1; }
+
+.hero-top {
+  display: flex; justify-content: space-between;
+  align-items: flex-start; margin-bottom: 2.5rem;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  padding: 0.4rem 1rem; border: 1px solid var(--rule);
+  font-size: 0.67rem; font-weight: 400;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--ink-2);
+}
+.hero-badge-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+
+.hero-availability {
+  font-size: 0.7rem; font-weight: 400;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--gold); display: flex; align-items: center; gap: 0.5rem;
+}
+.avail-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--gold);
+  animation: pulse 2s ease infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.35} }
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  font-size: clamp(4.5rem, 9vw, 8.5rem);
+  line-height: 0.9; letter-spacing: -0.03em;
+  color: var(--ink); margin-bottom: 2.5rem;
+}
+h1 em { font-style: italic; color: var(--slate); }
+
+.hero-bottom {
+  display: grid; grid-template-columns: 1fr auto;
+  align-items: flex-end; gap: 4rem;
+}
+.hero-summary {
+  font-size: 0.92rem; color: var(--ink-2);
+  line-height: 1.9; max-width: 480px;
+}
+.hero-summary strong { color: var(--ink); font-weight: 500; }
+
+.hero-right-col { display: flex; flex-direction: column; gap: 1.25rem; align-items: flex-end; }
+.cta-row { display: flex; gap: 0.75rem; }
+.btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.8rem 1.85rem; cursor: pointer;
+  font-family: 'Inter', sans-serif; font-size: 0.68rem;
+  font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase;
+  text-decoration: none; transition: all 0.22s; border: none;
+}
+.btn-solid { background: var(--slate); color: #fff; }
+.btn-solid:hover { background: var(--slate-lt); }
+.btn-line { background: transparent; color: var(--ink-2); border: 1px solid var(--rule); }
+.btn-line:hover { border-color: var(--slate); color: var(--slate); }
+
+.hero-metrics { display: flex; gap: 2.5rem; }
+.hm-item { text-align: right; }
+.hm-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem; font-weight: 400; color: var(--ink);
+  line-height: 1; display: flex; align-items: baseline; gap: 0.1rem; justify-content: flex-end;
+}
+.hm-num sup { font-size: 1rem; color: var(--gold); }
+.hm-label {
+  font-size: 0.62rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink-3); margin-top: 0.3rem;
+}
+
+/* ─── SHARED ─────────────────────────────────────── */
+.section { max-width: 1060px; margin: 0 auto; padding: 6rem 4rem; }
+hr.rule { border: none; border-top: 1px solid var(--rule); max-width: 1060px; margin: 0 auto; }
+
+.sec-num {
+  font-size: 0.62rem; font-weight: 400; letter-spacing: 0.2em;
+  color: var(--ink-3); margin-bottom: 0.3rem;
+}
+.sec-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.9rem, 3vw, 2.6rem); font-weight: 400;
+  color: var(--ink); line-height: 1.2; margin-bottom: 3.5rem;
+}
+.sec-title em { font-style: italic; color: var(--slate); }
+.sec-hd {
+  display: flex; align-items: baseline;
+  justify-content: space-between; margin-bottom: 3.5rem;
+}
+.sec-line {
+  flex: 1; height: 1px; background: var(--rule);
+  margin-left: 2rem; margin-bottom: 0.35rem;
+}
+
+/* ─── ABOUT ──────────────────────────────────────── */
+.about-layout { display: grid; grid-template-columns: 1.35fr 1fr; gap: 6rem; }
+.about-body { font-size: 0.93rem; color: var(--ink-2); line-height: 1.95; }
+.about-body p + p { margin-top: 1.2rem; }
+.about-body strong { color: var(--ink); font-weight: 500; }
+.hl { color: var(--slate); font-weight: 500; }
+
+.contact-block { display: flex; flex-direction: column; padding-top: 0.35rem; }
+.c-row {
+  display: flex; gap: 1rem; align-items: flex-start;
+  padding: 1rem 0; border-bottom: 1px solid var(--rule);
+  text-decoration: none; color: inherit; transition: color 0.2s;
+}
+.c-row:first-child { border-top: 1px solid var(--rule); }
+.c-row:hover .c-val { color: var(--slate); }
+.c-lbl {
+  font-size: 0.6rem; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--ink-3); width: 56px; flex-shrink: 0; padding-top: 0.15rem;
+}
+.c-val { font-size: 0.86rem; color: var(--ink); line-height: 1.5; }
+
+/* ─── SKILLS ─────────────────────────────────────── */
+.skills-wrap { background: var(--off); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+
+.skills-layout {
+  display: grid; grid-template-columns: repeat(4,1fr);
+  gap: 0; border: 1px solid var(--rule);
+  background: var(--white);
+}
+.sk-col {
+  padding: 2rem 1.75rem;
+  border-right: 1px solid var(--rule);
+}
+.sk-col:last-child { border-right: none; }
+.sk-col-hd {
+  font-size: 0.6rem; font-weight: 500; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--slate);
+  margin-bottom: 1.5rem; padding-bottom: 1rem;
+  border-bottom: 1px solid var(--rule);
+}
+.sk-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+.sk-list li { font-size: 0.82rem; color: var(--ink-2); display: flex; align-items: center; gap: 0.5rem; }
+.sk-list li::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--rule); flex-shrink: 0; }
+
+/* ─── EXPERIENCE ─────────────────────────────────── */
+.exp-layout { display: grid; grid-template-columns: 210px 1fr; gap: 0; }
+.exp-sidebar { border-right: 1px solid var(--rule); padding-right: 0; }
+.exp-tab {
+  display: block; padding: 1.1rem 0;
+  border-bottom: 1px solid var(--rule);
+  text-decoration: none; cursor: pointer;
+  transition: all 0.18s; position: relative;
+}
+.exp-tab:first-child { border-top: 1px solid var(--rule); }
+.exp-tab-period {
+  font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink-3); margin-bottom: 0.25rem;
+}
+.exp-tab-role { font-size: 0.82rem; color: var(--ink-2); line-height: 1.35; }
+.exp-tab:hover .exp-tab-role { color: var(--slate); }
+.exp-tab.active .exp-tab-role { color: var(--ink); font-weight: 500; }
+.exp-tab.active::after {
+  content: ''; position: absolute;
+  right: -1px; top: 0; bottom: 0;
+  width: 2px; background: var(--slate);
+}
+
+.exp-body { padding-left: 3rem; }
+.exp-pane { display: none; }
+.exp-pane.active { display: block; }
+.exp-role-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem; font-weight: 400; color: var(--ink);
+  line-height: 1.2; margin-bottom: 0.35rem;
+}
+.exp-meta {
+  font-size: 0.75rem; color: var(--ink-3);
+  letter-spacing: 0.04em; margin-bottom: 1.8rem;
+}
+.exp-meta span { color: var(--slate); font-weight: 400; }
+.exp-pts { list-style: none; display: flex; flex-direction: column; gap: 0.85rem; }
+.exp-pts li {
+  font-size: 0.88rem; color: var(--ink-2);
+  padding-left: 1.35rem; position: relative; line-height: 1.75;
+}
+.exp-pts li::before {
+  content: ''; position: absolute; left: 0; top: 0.7em;
+  width: 6px; height: 1px; background: var(--slate);
+}
+.exp-pts .hi { color: var(--slate); font-weight: 500; }
+
+/* ─── PROJECTS ───────────────────────────────────── */
+.proj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem; }
+.proj-card {
+  padding: 2.2rem 2.4rem; border: 1px solid var(--rule);
+  transition: border-color 0.25s, box-shadow 0.25s;
+  position: relative; overflow: hidden;
+}
+.proj-card::before {
+  content: ''; position: absolute;
+  left: 0; top: 0; bottom: 0; width: 3px;
+  background: var(--slate); transform: scaleY(0);
+  transform-origin: bottom; transition: transform 0.28s ease;
+}
+.proj-card:hover { border-color: #c8c8c6; box-shadow: 0 8px 30px rgba(0,0,0,0.05); }
+.proj-card:hover::before { transform: scaleY(1); }
+.proj-type {
+  font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 0.65rem;
+}
+.proj-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem; font-weight: 400; color: var(--ink);
+  line-height: 1.2; margin-bottom: 0.9rem;
+}
+.proj-desc { font-size: 0.86rem; color: var(--ink-2); line-height: 1.85; margin-bottom: 1.5rem; }
+.proj-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.5rem; }
+.pill {
+  font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--ink-3); background: var(--off);
+  padding: 0.28rem 0.65rem; border: 1px solid var(--rule);
+}
+.proj-link {
+  font-size: 0.67rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--slate); text-decoration: none;
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  padding-bottom: 1px; border-bottom: 1px solid var(--rule);
+  transition: border-color 0.2s;
+}
+.proj-link:hover { border-color: var(--slate); }
+
+/* ─── CREDENTIALS ────────────────────────────────── */
+.creds-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+
+.cert-list { list-style: none; }
+.cert-item {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1rem 0; border-bottom: 1px solid var(--rule);
+}
+.cert-item:first-child { border-top: 1px solid var(--rule); }
+.cert-icon {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--off); border: 1px solid var(--rule);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.65rem; color: var(--slate); flex-shrink: 0;
+  font-weight: 500; font-family: 'Inter', sans-serif;
+}
+.cert-name { font-size: 0.87rem; color: var(--ink); }
+
+.edu-card {
+  border: 1px solid var(--rule); padding: 2rem 2.2rem;
+  margin-bottom: 1.75rem; position: relative; overflow: hidden;
+}
+.edu-card::after {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--slate), var(--gold-lt));
+}
+.edu-deg {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem; font-weight: 400; color: var(--ink);
+  line-height: 1.3; margin-bottom: 0.3rem;
+}
+.edu-uni { font-size: 0.78rem; color: var(--ink-2); }
+.edu-yr {
+  font-size: 0.62rem; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--gold); margin-top: 0.85rem;
+}
+
+.lang-list { list-style: none; }
+.lang-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.9rem 0; border-bottom: 1px solid var(--rule);
+}
+.lang-item:first-child { border-top: 1px solid var(--rule); }
+.lang-name { font-size: 0.87rem; color: var(--ink); }
+.lang-lvl {
+  font-size: 0.62rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink-3);
+}
+
+/* ─── FOOTER ─────────────────────────────────────── */
+footer {
+  background: var(--ink); padding: 3rem 4rem;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.ft-left {
+  display: flex; align-items: center; gap: 0.9rem;
+}
+.ft-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+.ft-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem; font-weight: 400;
+  color: rgba(255,255,255,0.65);
+}
+.ft-links { display: flex; gap: 2rem; }
+.ft-links a {
+  font-size: 0.67rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: rgba(255,255,255,0.25); text-decoration: none; transition: color 0.2s;
+}
+.ft-links a:hover { color: rgba(255,255,255,0.65); }
+
+/* ─── TOAST ──────────────────────────────────────── */
+#toast {
+  position: fixed; bottom: 2rem; left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  background: var(--white); border: 1px solid var(--rule);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+  padding: 0.85rem 1.5rem;
+  display: flex; align-items: center; gap: 0.75rem;
+  font-size: 0.8rem; color: var(--ink);
+  z-index: 999; opacity: 0; pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+#toast-check {
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--slate); display: flex; align-items: center;
+  justify-content: center; flex-shrink: 0;
+  font-size: 0.6rem; color: #fff; font-weight: 600;
+}
+#toast-email { color: var(--slate); font-weight: 500; }
+
+/* ─── ANIMATIONS ─────────────────────────────────── */
+@keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.hero-inner > * { animation: rise 0.8s ease both; }
+.hero-top      { animation-delay: 0.1s; }
+h1             { animation-delay: 0.25s; }
+.hero-bottom   { animation-delay: 0.42s; }
+
+/* ─── RESPONSIVE ─────────────────────────────────── */
+@media (max-width: 880px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  .hero { padding: 8rem 1.5rem 4rem; }
+  .hero-bg-num { font-size: 14rem; }
+  .hero-bottom { grid-template-columns: 1fr; gap: 2rem; }
+  .hero-right-col { align-items: flex-start; }
+  .hero-metrics { gap: 1.5rem; }
+  .hm-item { text-align: left; }
+  .hm-num { justify-content: flex-start; }
+  .section { padding: 4rem 1.5rem; }
+  .about-layout, .creds-layout, .proj-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .skills-layout { grid-template-columns: 1fr 1fr; }
+  .sk-col { border-right: none; border-bottom: 1px solid var(--rule); }
+  .sk-col:last-child { border-bottom: none; }
+  .exp-layout { grid-template-columns: 1fr; }
+  .exp-sidebar { border-right: none; border-bottom: 1px solid var(--rule); padding-bottom: 1.5rem; margin-bottom: 2rem; }
+  .exp-body { padding-left: 0; }
+  footer { flex-direction: column; gap: 1.25rem; padding: 2.5rem 1.5rem; }
+  .ft-links { justify-content: center; flex-wrap: wrap; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Rajiv Padhi</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#credentials">Credentials</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg-num">12</div>
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Test Lead &amp; SME &nbsp;·&nbsp; Pune, India
+      </div>
+      <div class="hero-availability">
+        <span class="avail-dot"></span>
+        Open to Opportunities
+      </div>
+    </div>
+
+    <h1>Rajiv<br><em>Padhi.</em></h1>
+
+    <div class="hero-bottom">
+      <p class="hero-summary">
+        QA professional with <strong>12 years of experience</strong> across functional, API, UI, and regression testing.
+        Seeking a <strong>Test Lead or SME</strong> position to drive quality outcomes and team excellence.
+      </p>
+      <div class="hero-right-col">
+        <div class="hero-metrics">
+          <div class="hm-item">
+            <div class="hm-num">75<sup>%</sup></div>
+            <div class="hm-label">UAT Defect<br>Reduction</div>
+          </div>
+          <div class="hm-item">
+            <div class="hm-num">80<sup>%</sup></div>
+            <div class="hm-label">Product Gap<br>JIRA Reduction</div>
+          </div>
+        </div>
+        <div class="cta-row">
+          <button class="btn btn-solid" id="copyBtn" onclick="copyEmail()">Copy Email Address</button>
+          <a href="https://www.linkedin.com/in/rajiv-padhi-6803baa3/" target="_blank" class="btn btn-line">LinkedIn &nbsp;↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="rule">
+
+<!-- ABOUT -->
+<div class="section" id="about">
+  <div class="sec-hd">
+    <div>
+      <div class="sec-num">01</div>
+      <h2 class="sec-title" style="margin-bottom:0">About <em>Me</em></h2>
+    </div>
+    <div class="sec-line"></div>
+  </div>
+  <div class="about-layout">
+    <div class="about-body">
+      <p>I am a results-driven QA professional currently serving as <strong>Sr. Test Engineer &amp; SME</strong> at Vimo India, where I act as the primary point of contact across QA, Development, and Product teams. Through rigorous test coverage and close cross-functional collaboration, I have reduced UAT defects by <span class="hl">~75%</span> and product gap JIRAs by <span class="hl">~80%</span>.</p>
+      <p>Across 12 years and five organisations, I have delivered quality assurance for healthcare exchanges, financial services, and consumer platforms — contributing to successful go-live implementations and building test frameworks that remain robust beyond individual release cycles.</p>
+      <p>I am actively seeking a <strong>Test Lead or SME</strong> role where I can apply my technical depth, stakeholder management experience, and mentoring capability to build high-performing QA teams.</p>
+    </div>
+    <div class="contact-block" id="contact">
+      <a class="c-row" href="mailto:padhirajiv03@outlook.com">
+        <span class="c-lbl">Email</span>
+        <span class="c-val">padhirajiv03@outlook.com</span>
+      </a>
+      <a class="c-row" href="tel:09769130062">
+        <span class="c-lbl">Phone</span>
+        <span class="c-val">097691 30062</span>
+      </a>
+      <a class="c-row" href="https://www.linkedin.com/in/rajiv-padhi-6803baa3/" target="_blank">
+        <span class="c-lbl">LinkedIn</span>
+        <span class="c-val">rajiv-padhi-6803baa3</span>
+      </a>
+      <div class="c-row">
+        <span class="c-lbl">Location</span>
+        <span class="c-val">Pune, Maharashtra</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div class="skills-wrap" id="skills">
+  <div class="section">
+    <div class="sec-hd">
+      <div>
+        <div class="sec-num">02</div>
+        <h2 class="sec-title" style="margin-bottom:0">Skills &amp; <em>Capabilities</em></h2>
+      </div>
+      <div class="sec-line"></div>
+    </div>
+    <div class="skills-layout">
+      <div class="sk-col">
+        <div class="sk-col-hd">Testing Types</div>
+        <ul class="sk-list">
+          <li>Functional Testing</li>
+          <li>Regression Testing</li>
+          <li>API Testing</li>
+          <li>UI Testing</li>
+          <li>Database Testing</li>
+          <li>End-to-End Testing</li>
+          <li>UAT</li>
+          <li>Compatibility Testing</li>
+          <li>Mobile Testing</li>
+        </ul>
+      </div>
+      <div class="sk-col">
+        <div class="sk-col-hd">Tools &amp; Platforms</div>
+        <ul class="sk-list">
+          <li>Postman</li>
+          <li>Jira</li>
+          <li>Jenkins</li>
+          <li>SQL</li>
+          <li>Putty</li>
+          <li>Android Studio</li>
+        </ul>
+      </div>
+      <div class="sk-col">
+        <div class="sk-col-hd">Process &amp; Leadership</div>
+        <ul class="sk-list">
+          <li>Test Strategy &amp; Planning</li>
+          <li>Defect Tracking</li>
+          <li>Root Cause Analysis</li>
+          <li>Team Mentoring</li>
+          <li>Knowledge Transfer</li>
+          <li>Stakeholder Management</li>
+          <li>Subject Matter Expertise</li>
+        </ul>
+      </div>
+      <div class="sk-col">
+        <div class="sk-col-hd">Methodologies</div>
+        <ul class="sk-list">
+          <li>Agile / Scrum</li>
+          <li>ITIL</li>
+          <li>API Design</li>
+          <li>UI/UX Flows</li>
+          <li>Release Management</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<div class="section" id="experience">
+  <div class="sec-hd">
+    <div>
+      <div class="sec-num">03</div>
+      <h2 class="sec-title" style="margin-bottom:0">Professional <em>Experience</em></h2>
+    </div>
+    <div class="sec-line"></div>
+  </div>
+  <div class="exp-layout">
+    <div class="exp-sidebar">
+      <a class="exp-tab active" href="#" onclick="showExp('e1');return false;">
+        <div class="exp-tab-period">Jun 2024 – Present</div>
+        <div class="exp-tab-role">Sr. Test Engineer SME<br>Vimo India</div>
+      </a>
+      <a class="exp-tab" href="#" onclick="showExp('e2');return false;">
+        <div class="exp-tab-period">Mar 2020 – Jun 2024</div>
+        <div class="exp-tab-role">Senior Test Engineer<br>Xoriant Solutions</div>
+      </a>
+      <a class="exp-tab" href="#" onclick="showExp('e3');return false;">
+        <div class="exp-tab-period">Aug 2017 – Mar 2020</div>
+        <div class="exp-tab-role">Senior Testing Engineer<br>MITS Global</div>
+      </a>
+      <a class="exp-tab" href="#" onclick="showExp('e4');return false;">
+        <div class="exp-tab-period">May 2017 – Aug 2017</div>
+        <div class="exp-tab-role">Software Tester<br>Chenoa Information</div>
+      </a>
+      <a class="exp-tab" href="#" onclick="showExp('e5');return false;">
+        <div class="exp-tab-period">Aug 2014 – May 2017</div>
+        <div class="exp-tab-role">Software Engineer<br>Syntel Pvt Ltd</div>
+      </a>
+    </div>
+    <div class="exp-body">
+      <div class="exp-pane active" id="e1">
+        <div class="exp-role-title">Sr. Test Engineer &amp; SME</div>
+        <div class="exp-meta">Vimo India Pvt Ltd &nbsp;·&nbsp; <span>Pune, Maharashtra</span> &nbsp;·&nbsp; Jun 2024 – Present</div>
+        <ul class="exp-pts">
+          <li>Served as SME for the CAP module and primary POC across QA, Development, and Product teams</li>
+          <li>Led end-to-end functional validation of new features across all release cycles</li>
+          <li>Reduced UAT defects by <span class="hi">~75%</span> through improved test coverage and early defect detection</li>
+          <li>Built structured knowledge repositories to enable faster knowledge transfer and team onboarding</li>
+          <li>Mentored team members and interns, improving overall team efficiency and quality ownership</li>
+          <li>Collaborated with Product Managers to align features with user needs, reducing Product Gap JIRAs by <span class="hi">~80%</span></li>
+        </ul>
+      </div>
+      <div class="exp-pane" id="e2">
+        <div class="exp-role-title">Senior Test Engineer</div>
+        <div class="exp-meta">Xoriant Solutions &nbsp;·&nbsp; <span>Pune, Maharashtra</span> &nbsp;·&nbsp; Mar 2020 – Jun 2024</div>
+        <ul class="exp-pts">
+          <li>Worked on US state-based health exchanges for Pennsylvania, Virginia, and Georgia</li>
+          <li>Key contributor to <span class="hi">three successful go-live</span> implementations</li>
+          <li>Performed Functional, Regression, API, UI, and Database testing across all release cycles</li>
+          <li>Supported the automation team in improving script success rates through targeted fixes and validations</li>
+          <li>Conducted root cause analysis of defects, enabling faster resolution and reducing recurrence</li>
+        </ul>
+      </div>
+      <div class="exp-pane" id="e3">
+        <div class="exp-role-title">Senior Testing Engineer</div>
+        <div class="exp-meta">MITS Global &nbsp;·&nbsp; <span>Mumbai, Maharashtra</span> &nbsp;·&nbsp; Aug 2017 – Mar 2020</div>
+        <ul class="exp-pts">
+          <li>Performed E2E functional, regression, UI, and API testing for client BNP Paribas</li>
+          <li>Designed and executed comprehensive test cases to ensure adequate module coverage</li>
+          <li>Managed defect tracking lifecycle and maintained test documentation including Strategy, Plan, and Reports</li>
+        </ul>
+      </div>
+      <div class="exp-pane" id="e4">
+        <div class="exp-role-title">Software Tester</div>
+        <div class="exp-meta">Chenoa Information &amp; Software Services &nbsp;·&nbsp; <span>Pune</span> &nbsp;·&nbsp; May – Aug 2017</div>
+        <ul class="exp-pts">
+          <li>Performed web testing across desktop and mobile platforms, including Android app testing for People Interactive (Shaadi.com)</li>
+          <li>Executed functional, UI, compatibility, and regression testing</li>
+          <li>Reported and tracked defects, ensuring timely resolution with the client team</li>
+        </ul>
+      </div>
+      <div class="exp-pane" id="e5">
+        <div class="exp-role-title">Software Engineer</div>
+        <div class="exp-meta">Syntel Pvt Ltd &nbsp;·&nbsp; <span>Pune, Maharashtra</span> &nbsp;·&nbsp; Aug 2014 – May 2017</div>
+        <ul class="exp-pts">
+          <li>Supported QA operations for clients FedEx and Unirisx, handling defect tracking and validation</li>
+          <li>Executed and monitored test cases across multiple release cycles</li>
+          <li>Performed functional, regression, and database testing</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="rule">
+
+<!-- PROJECTS -->
+<div class="section" id="projects">
+  <div class="sec-hd">
+    <div>
+      <div class="sec-num">04</div>
+      <h2 class="sec-title" style="margin-bottom:0">Selected <em>Projects</em></h2>
+    </div>
+    <div class="sec-line"></div>
+  </div>
+  <div class="proj-grid">
+    <div class="proj-card">
+      <div class="proj-type">Website &nbsp;·&nbsp; Freelance Delivery</div>
+      <div class="proj-name">Dynamic BS LLC</div>
+      <div class="proj-desc">Delivered a complete business website for an Oman-based client spanning multiple verticals. Responsible for design, development, and deployment with intuitive UI and lead generation features.</div>
+      <div class="proj-pills">
+        <span class="pill">Web Design</span>
+        <span class="pill">UI / UX</span>
+        <span class="pill">Client Delivery</span>
+        <span class="pill">Deployment</span>
+      </div>
+      <a href="https://dynamicbsllc.com/" target="_blank" class="proj-link">View Live Site &nbsp;↗</a>
+    </div>
+    <div class="proj-card">
+      <div class="proj-type">Mobile Application &nbsp;·&nbsp; Android &amp; iOS</div>
+      <div class="proj-name">M-Screen</div>
+      <div class="proj-desc">Led end-to-end delivery of a physiotherapist-led patient screening app. Collaborated on requirement definition, UI/UX workflow design, and API design. Shipped to both platforms within two months.</div>
+      <div class="proj-pills">
+        <span class="pill">API Design</span>
+        <span class="pill">UI/UX Flows</span>
+        <span class="pill">Functional Testing</span>
+        <span class="pill">Android &amp; iOS</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="rule">
+
+<!-- CREDENTIALS -->
+<div class="section" id="credentials">
+  <div class="sec-hd">
+    <div>
+      <div class="sec-num">05</div>
+      <h2 class="sec-title" style="margin-bottom:0">Education &amp; <em>Certifications</em></h2>
+    </div>
+    <div class="sec-line"></div>
+  </div>
+  <div class="creds-layout">
+    <ul class="cert-list">
+      <li class="cert-item"><div class="cert-icon">CSM</div><span class="cert-name">Certified Scrum Master</span></li>
+      <li class="cert-item"><div class="cert-icon">CSPO</div><span class="cert-name">Certified Scrum Product Owner</span></li>
+      <li class="cert-item"><div class="cert-icon">ISTQB</div><span class="cert-name">ISTQB Foundation Level</span></li>
+      <li class="cert-item"><div class="cert-icon">ITIL</div><span class="cert-name">ITIL Foundation</span></li>
+    </ul>
+    <div>
+      <div class="edu-card">
+        <div class="edu-deg">Bachelor of Science in Information Technology</div>
+        <div class="edu-uni">Mumbai University</div>
+        <div class="edu-yr">Graduated 2014</div>
+      </div>
+      <ul class="lang-list">
+        <li class="lang-item"><span class="lang-name">English</span><span class="lang-lvl">Advanced</span></li>
+        <li class="lang-item"><span class="lang-name">Odia</span><span class="lang-lvl">Conversational</span></li>
+        <li class="lang-item"><span class="lang-name">Hindi</span><span class="lang-lvl">Intermediate</span></li>
+        <li class="lang-item"><span class="lang-name">Marathi</span><span class="lang-lvl">Intermediate</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast">
+  <div id="toast-check">✓</div>
+  <span>Email copied &mdash; <span id="toast-email">padhirajiv03@outlook.com</span></span>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-left">
+    <div class="ft-dot"></div>
+    <div class="ft-name">Rajiv Padhi</div>
+  </div>
+  <div class="ft-links">
+    <a href="mailto:padhirajiv03@outlook.com">padhirajiv03@outlook.com</a>
+    <a href="tel:09769130062">097691 30062</a>
+    <a href="https://www.linkedin.com/in/rajiv-padhi-6803baa3/" target="_blank">LinkedIn</a>
+  </div>
+</footer>
+
+<script>
+function copyEmail() {
+  const email = 'padhirajiv03@outlook.com';
+  navigator.clipboard.writeText(email).then(function() {
+    const btn = document.getElementById('copyBtn');
+    btn.textContent = 'Copied!';
+    btn.style.background = 'var(--slate-lt)';
+    setTimeout(function() {
+      btn.textContent = 'Copy Email Address';
+      btn.style.background = '';
+    }, 2200);
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(function() { toast.classList.remove('show'); }, 3000);
+  });
+}
+function showExp(id) {
+  document.querySelectorAll('.exp-pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.exp-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const order = ['e1','e2','e3','e4','e5'];
+  document.querySelectorAll('.exp-tab')[order.indexOf(id)].classList.add('active');
+}
+</script>
+</body>
+</html>
